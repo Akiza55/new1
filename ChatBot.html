@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ガイダンスAI | 法人向けAI研修・導入支援サービス</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+        
+        * {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --accent: #8b5cf6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #06b6d4 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), transparent);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+    <!-- ナビゲーション -->
+    <nav class="fixed top-0 w-full z-50 glass-effect border-b border-white/10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- ロゴ -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center">
+                        <i data-lucide="compass" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text text-transparent">
+                        ガイダンスAI
+                    </span>
+                </div>
+                
+                <!-- デスクトップメニュー -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-700 hover:text-indigo-600 transition-colors font-medium">特徴</a>
+                    <a href="#programs" class="text-gray-700 hover:text-indigo-600 transition-colors font-medium">プログラム</a>
+                    <a href="#process" class="text-gray-700 hover:text-indigo-600 transition-colors font-medium">導入プロセス</a>
+                    <a href="#contact" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-full hover:shadow-lg transition-all font-medium">
+                        無料相談
+                    </a>
+                </div>
+                
+                <!-- モバイルメニューボタン -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-700">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- モバイルメニュー -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-6 border-t border-gray-200 mt-4">
+                <div class="flex flex-col space-y-4 pt-4">
+                    <a href="#features" class="text-gray-700 hover:text-indigo-600 transition-colors font-medium">特徴</a>
+                    <a href="#programs" class="text-gray-700 hover:text-indigo-600 transition-colors font-medium">プログラム</a>
+                    <a href="#process" class="text-gray-700 hover:text-indigo-600 transition-colors font-medium">導入プロセス</a>
+                    <a href="#contact" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-full text-center font-medium">
+                        無料相談
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- 背景グラデーション -->
+        <div class="absolute inset-0 gradient-bg opacity-10"></div>
+        
+        <!-- 装飾的な要素 -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+        <div class="absolute bottom-20 left-10 w-72 h-72 bg-cyan-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+        
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-block mb-6 px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold">
+                    <i data-lucide="sparkles" class="w-4 h-4 inline mr-2"></i>
+                    次世代のAI人材育成
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-black mb-8 leading-tight">
+                    <span class="gradient-text">AIの可能性</span>を、<br class="md:hidden">
+                    組織の<span class="gradient-text">実力</span>に変える
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
+                    経営層から現場まで、全社員のAIリテラシーを段階的に向上させる。<br class="hidden md:block">
+                    実践的な研修プログラムで、AI活用の第一歩を確実に。
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#contact" class="group bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                        無料相談を始める
+                        <i data-lucide="arrow-right" class="w-5 h-5 inline ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#programs" class="group text-gray-700 hover:text-indigo-600 px-8 py-4 rounded-full font-bold text-lg border-2 border-gray-300 hover:border-indigo-600 transition-all">
+                        プログラムを見る
+                        <i data-lucide="chevron-down" class="w-5 h-5 inline ml-2 group-hover:translate-y-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- 信頼の証 -->
+                <div class="mt-16 flex flex-wrap justify-center items-center gap-8 text-gray-500">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i>
+                        <span class="font-medium">セキュリティ対応</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="users" class="w-5 h-5 text-indigo-600"></i>
+                        <span class="font-medium">少人数から対応</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="clock" class="w-5 h-5 text-indigo-600"></i>
+                        <span class="font-medium">柔軟なスケジュール</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 課題セクション -->
+    <section class="py-24 bg-gradient-to-b from-gray-50 to-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    こんな<span class="gradient-text">お悩み</span>ありませんか？
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    AI導入を検討している多くの企業が直面する課題
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- 課題1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="alert-circle" class="w-7 h-7 text-red-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">どこから始めればいいかわからない</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        AIツールが多すぎて選定に迷う。自社に最適な導入方法がわからない。
+                    </p>
+                </div>
+                
+                <!-- 課題2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="users-x" class="w-7 h-7 text-orange-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">社員のスキルが追いつかない</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        基礎知識から実務応用まで、体系的に学べる環境がない。
+                    </p>
+                </div>
+                
+                <!-- 課題3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="trending-down" class="w-7 h-7 text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">投資対効果が見えない</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        研修への投資が本当に業務改善につながるか不安。
+                    </p>
+                </div>
+                
+                <!-- 課題4 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="lock" class="w-7 h-7 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">セキュリティが心配</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        企業データの取り扱いや情報漏洩リスクへの不安がある。
+                    </p>
+                </div>
+                
+                <!-- 課題5 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="calendar-x" class="w-7 h-7 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">時間が取れない</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        業務が忙しく、まとまった時間を確保できない。
+                    </p>
+                </div>
+                
+                <!-- 課題6 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="target" class="w-7 h-7 text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">具体的な活用方法がわからない</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        理論は理解できても、実際の業務にどう活かせばいいか不明確。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特徴セクション -->
+    <section id="features" class="py-24 bg-white">
+        <div class="section-divider my-12"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    ガイダンスAIの<span class="gradient-text">6つの特徴</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    理論と実践を融合した、実戦的なAI研修プログラム
+                </p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- 特徴1 -->
+                    <div class="flex space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="layers" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">段階的学習プログラム</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                基礎から応用まで、レベルに応じた体系的なカリキュラム。初心者でも無理なく、実務で使えるスキルまで習得できます。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 特徴2 -->
+                    <div class="flex space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="briefcase" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">業務特化型トレーニング</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                営業、マーケティング、バックオフィスなど、部署ごとの業務特性に合わせた実践的な内容。すぐに現場で活用できます。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 特徴3 -->
+                    <div class="flex space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">セキュリティ重視の設計</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                企業データの取り扱い、コンプライアンス対応、リスク管理まで、安全にAIを活用するための知識を徹底的に指導します。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 特徴4 -->
+                    <div class="flex space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="video" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">オンライン・対面両対応</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                リモートワーク環境にも対応。オンラインでも対面でも、効果的な学習を実現。スケジュールに柔軟に対応します。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 特徴5 -->
+                    <div class="flex space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="handshake" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">導入から定着まで伴走</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                研修後のフォローアップ、定期的なサポート、継続的なアップデート研修で、AI活用を組織に定着させます。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 特徴6 -->
+                    <div class="flex space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="settings" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">完全カスタマイズ対応</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                企業の規模、業種、課題に合わせて、研修内容を完全にカスタマイズ。最適なプログラムを設計します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- プログラムセクション -->
+    <section id="programs" class="py-24 bg-gradient-to-b from-gray-50 to-white">
+        <div class="section-divider my-12"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    3つの<span class="gradient-text">プログラム体系</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    役割とレベルに応じた最適な学習プラン
+                </p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- プログラム1: 経営層向け -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl card-hover border-2 border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                            <i data-lucide="crown" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">経営層向け</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            AI戦略の立案、投資判断、組織変革の視点から、経営層が知るべきAIの本質を学びます。
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700">AI戦略の基礎知識</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700">ROIの考え方</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700">組織変革のポイント</span>
+                            </li>
+                        </ul>
+                        <div class="text-sm text-gray-500">
+                            <i data-lucide="clock" class="w-4 h-4 inline mr-1"></i>
+                            推奨時間: 2-4時間
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- プログラム2: 管理職向け -->
+                <div class="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl p-8 shadow-xl card-hover text-white relative overflow-hidden transform scale-105">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center mb-6 shadow-lg backdrop-blur-sm">
+                            <i data-lucide="user-check" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 bg-white bg-opacity-20 rounded-full text-sm font-semibold mb-4 backdrop-blur-sm">
+                            人気
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">管理職向け</h3>
+                        <p class="text-white text-opacity-90 mb-6 leading-relaxed">
+                            チームのAI活用を推進する管理職向け。導入計画の立て方、部下の育成方法を実践的に学びます。
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                                <span>導入計画の立案</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                                <span>チーム育成の方法</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                                <span>効果測定の指標</span>
+                            </li>
+                        </ul>
+                        <div class="text-sm text-white text-opacity-80">
+                            <i data-lucide="clock" class="w-4 h-4 inline mr-1"></i>
+                            推奨時間: 4-8時間
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- プログラム3: 一般社員向け -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl card-hover border-2 border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-cyan-500 to-blue-600 opacity-10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                            <i data-lucide="users" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">一般社員向け</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            実務で使えるAIスキルを習得。基礎から応用まで、段階的に学習し、日々の業務に活かします。
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700">AI基礎リテラシー</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700">実務ツールの活用</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700">プロンプトエンジニアリング</span>
+                            </li>
+                        </ul>
+                        <div class="text-sm text-gray-500">
+                            <i data-lucide="clock" class="w-4 h-4 inline mr-1"></i>
+                            推奨時間: 8-16時間
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 導入プロセスセクション -->
+    <section id="process" class="py-24 bg-white">
+        <div class="section-divider my-12"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    <span class="gradient-text">導入プロセス</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    5ステップで、AI活用を組織に定着させます
+                </p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto">
+                <!-- ステップ1 -->
+                <div class="flex flex-col md:flex-row items-center mb-12">
+                    <div class="flex-shrink-0 w-full md:w-48 mb-6 md:mb-0">
+                        <div class="flex items-center md:flex-col">
+                            <div class="w-20 h-20 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-xl mr-6 md:mr-0 md:mb-4">
+                                01
+                            </div>
+                            <div class="md:hidden flex-1 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full"></div>
+                        </div>
+                        <div class="hidden md:block w-1 h-24 bg-gradient-to-b from-indigo-600 to-purple-600 rounded-full ml-10 -mt-4"></div>
+                    </div>
+                    <div class="flex-1 bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 flex items-center">
+                            <i data-lucide="message-circle" class="w-6 h-6 text-indigo-600 mr-3"></i>
+                            ヒアリング・現状分析
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            企業の課題、目標、現状のAI活用レベルを徹底的にヒアリング。最適な研修プランを設計するための基盤を構築します。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- ステップ2 -->
+                <div class="flex flex-col md:flex-row items-center mb-12">
+                    <div class="flex-shrink-0 w-full md:w-48 mb-6 md:mb-0">
+                        <div class="flex items-center md:flex-col">
+                            <div class="w-20 h-20 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-xl mr-6 md:mr-0 md:mb-4">
+                                02
+                            </div>
+                            <div class="md:hidden flex-1 h-1 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full"></div>
+                        </div>
+                        <div class="hidden md:block w-1 h-24 bg-gradient-to-b from-cyan-500 to-blue-600 rounded-full ml-10 -mt-4"></div>
+                    </div>
+                    <div class="flex-1 bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 flex items-center">
+                            <i data-lucide="file-text" class="w-6 h-6 text-cyan-600 mr-3"></i>
+                            カリキュラム設計
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            ヒアリング結果をもとに、企業に最適化されたカリキュラムを設計。役割別、レベル別のプログラムを組み立てます。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- ステップ3 -->
+                <div class="flex flex-col md:flex-row items-center mb-12">
+                    <div class="flex-shrink-0 w-full md:w-48 mb-6 md:mb-0">
+                        <div class="flex items-center md:flex-col">
+                            <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-xl mr-6 md:mr-0 md:mb-4">
+                                03
+                            </div>
+                            <div class="md:hidden flex-1 h-1 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full"></div>
+                        </div>
+                        <div class="hidden md:block w-1 h-24 bg-gradient-to-b from-purple-500 to-pink-600 rounded-full ml-10 -mt-4"></div>
+                    </div>
+                    <div class="flex-1 bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 flex items-center">
+                            <i data-lucide="book-open" class="w-6 h-6 text-purple-600 mr-3"></i>
+                            研修実施
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            オンライン・対面の両形式に対応。実践的なハンズオン形式で、理論と実践をバランスよく学習します。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- ステップ4 -->
+                <div class="flex flex-col md:flex-row items-center mb-12">
+                    <div class="flex-shrink-0 w-full md:w-48 mb-6 md:mb-0">
+                        <div class="flex items-center md:flex-col">
+                            <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-xl mr-6 md:mr-0 md:mb-4">
+                                04
+                            </div>
+                            <div class="md:hidden flex-1 h-1 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full"></div>
+                        </div>
+                        <div class="hidden md:block w-1 h-24 bg-gradient-to-b from-green-500 to-emerald-600 rounded-full ml-10 -mt-4"></div>
+                    </div>
+                    <div class="flex-1 bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 flex items-center">
+                            <i data-lucide="rocket" class="w-6 h-6 text-green-600 mr-3"></i>
+                            導入支援
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            研修で学んだ内容を実際の業務に導入。具体的な活用方法のアドバイスとサポートを提供します。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- ステップ5 -->
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="flex-shrink-0 w-full md:w-48 mb-6 md:mb-0">
+                        <div class="flex items-center md:flex-col">
+                            <div class="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-xl mr-6 md:mr-0">
+                                05
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 flex items-center">
+                            <i data-lucide="refresh-cw" class="w-6 h-6 text-orange-600 mr-3"></i>
+                            継続サポート
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            定期的なフォローアップ、最新情報の共有、追加研修など、AI活用を継続的にサポートし、組織に定着させます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 価値提案セクション -->
+    <section class="py-24 bg-gradient-to-br from-indigo-600 via-purple-600 to-cyan-600 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-20 w-96 h-96 bg-white rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full filter blur-3xl"></div>
+        </div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-black mb-8">
+                    AI活用の第一歩を、<br class="md:hidden">確実に。
+                </h2>
+                <p class="text-xl md:text-2xl mb-12 text-white text-opacity-90 leading-relaxed">
+                    ガイダンスAIは、企業のAI導入を成功に導くパートナーです。<br class="hidden md:block">
+                    実践的な研修プログラムで、組織全体のAIリテラシーを向上させ、<br class="hidden md:block">
+                    業務効率化とイノベーションを実現します。
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 border border-white border-opacity-20">
+                        <i data-lucide="target" class="w-12 h-12 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">明確な目標設定</h3>
+                        <p class="text-white text-opacity-80">企業の課題に合わせた具体的な目標を設定</p>
+                        </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 border border-white border-opacity-20">
+                        <i data-lucide="trending-up" class="w-12 h-12 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">継続的な成長</h3>
+                        <p class="text-white text-opacity-80">段階的な学習で着実にスキルアップ</p>
+                        </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 border border-white border-opacity-20">
+                        <i data-lucide="heart" class="w-12 h-12 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">伴走型サポート</h3>
+                        <p class="text-white text-opacity-80">導入から定着まで、ずっと寄り添います</p>
+                    </div>
+                </div>
+                <a href="#contact" class="inline-block bg-white text-indigo-600 px-10 py-4 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
+                    無料相談を始める
+                    <i data-lucide="arrow-right" class="w-5 h-5 inline ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 問い合わせセクション -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6">
+                        お<span class="gradient-text">問い合わせ</span>
+                    </h2>
+                    <p class="text-xl text-gray-600">
+                        まずは無料相談から。お気軽にお問い合わせください。
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                                <label for="company" class="block text-sm font-bold text-gray-900 mb-2">
+                                会社名 <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="company" name="company" required
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        </div>
+                        
+                        <div>
+                                <label for="name" class="block text-sm font-bold text-gray-900 mb-2">
+                                お名前 <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="name" name="name" required
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                                <label for="email" class="block text-sm font-bold text-gray-900 mb-2">
+                                メールアドレス <span class="text-red-500">*</span>
+                            </label>
+                            <input type="email" id="email" name="email" required
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        </div>
+                        
+                        <div>
+                                <label for="phone" class="block text-sm font-bold text-gray-900 mb-2">
+                                電話番号
+                            </label>
+                            <input type="tel" id="phone" name="phone"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-gray-900 mb-2">
+                                お問い合わせ内容 <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="message" name="message" rows="6" required
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none"></textarea>
+                        </div>
+                        
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-4 rounded-xl transition-all duration-200 shadow-xl hover:shadow-2xl text-lg transform hover:scale-[1.02]">
+                            送信する
+                            <i data-lucide="send" class="w-5 h-5 inline ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center">
+                            <i data-lucide="compass" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold">ガイダンスAI</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        法人向けAI研修・導入支援サービス<br>
+                        組織のAIリテラシー向上をサポートします
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold mb-4">サービス</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#features" class="hover:text-white transition-colors">特徴</a></li>
+                        <li><a href="#programs" class="hover:text-white transition-colors">プログラム</a></li>
+                        <li><a href="#process" class="hover:text-white transition-colors">導入プロセス</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold mb-4">お問い合わせ</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>info@guidance-ai.jp</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>03-XXXX-XXXX</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2024 ガイダンスAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lucideアイコンの初期化
+        lucide.createIcons();
+        
+        // モバイルメニューのトグル
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+        
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                    // モバイルメニューを閉じる
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.setAttribute('data-lucide', 'menu');
+                        lucide.createIcons();
+                    }
+                }
+            });
+        });
+        
+        // フォーム送信処理
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('お問い合わせありがとうございます。担当者より3営業日以内にご連絡いたします。');
+            this.reset();
+        });
+        
+        // スクロール時のナビゲーション背景変更
+        let lastScroll = 0;
+        const nav = document.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.classList.remove('glass-effect');
+                nav.classList.add('bg-white', 'shadow-lg');
+                nav.classList.remove('border-white/10');
+                nav.classList.add('border-gray-200');
+            } else {
+                nav.classList.add('glass-effect');
+                nav.classList.remove('bg-white', 'shadow-lg');
+                nav.classList.add('border-white/10');
+                nav.classList.remove('border-gray-200');
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+    <script>
+        window.difyChatbotConfig = {
+         token: 'Ps0UDbJMDe3TTXP9',
+         inputs: {
+           // You can define the inputs from the Start node here
+           // key is the variable name
+           // e.g.
+           // name: "NAME"
+         },
+         systemVariables: {
+           // user_id: 'YOU CAN DEFINE USER ID HERE',
+           // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
+         },
+         userVariables: {
+           // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+           // name: 'YOU CAN DEFINE USER NAME HERE',
+         },
+        }
+       </script>
+       <script
+        src="https://udify.app/embed.min.js"
+        id="Ps0UDbJMDe3TTXP9"
+        defer>
+       </script>
+       <style>
+         #dify-chatbot-bubble-button {
+           background-color: #1C64F2 !important;
+         }
+         #dify-chatbot-bubble-window {
+           width: 24rem !important;
+           height: 40rem !important;
+         }
+       </style>
+</body>
+</html>
